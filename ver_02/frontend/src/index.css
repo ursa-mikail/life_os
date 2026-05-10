@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { background: #060609; color: #e4e4f4; overflow: hidden; }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a4a; }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(13,13,20,0.85);
+    backdrop-filter: blur(12px);
+  }
+  .live-dot {
+    animation: livepulse 1.8s ease-in-out infinite;
+  }
+  @keyframes livepulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px #6af79a; }
+    50%       { opacity: 0.5; box-shadow: 0 0 2px #6af79a; }
+  }
+}

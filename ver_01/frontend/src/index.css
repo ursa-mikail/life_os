@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void:       #06060a;
+  --surface:    #0d0d14;
+  --panel:      #11111a;
+  --border:     #1e1e2e;
+  --border2:    #2a2a3e;
+  --muted:      #13131f;
+  --text:       #e8e8f0;
+  --text-dim:   #9090b0;
+  --text-faint: #55557a;
+  --purple:     #7c6af7;
+  --red:        #f76a6a;
+  --green:      #6af79a;
+  --cyan:       #6af7e8;
+  --yellow:     #f7c46a;
+  --pink:       #d06af7;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--void);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+* { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+
+.glass { background: rgba(13,13,20,0.85); backdrop-filter: blur(8px); }
+
+.live-dot {
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--green); }
+  50%       { opacity: 0.5; box-shadow: 0 0 12px var(--green); }
+}
+
+.bg-void    { background: var(--void); }
+.bg-surface { background: var(--surface); }
+.bg-panel   { background: var(--panel); }
+.bg-muted   { background: var(--muted); }
+
+.border-border  { border-color: var(--border); }
+.border-border2 { border-color: var(--border2); }
+
+.text-text       { color: var(--text); }
+.text-text-dim   { color: var(--text-dim); }
+.text-text-faint { color: var(--text-faint); }
+
+.font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+
+/* Chart container transitions */
+.recharts-cartesian-grid line { stroke: var(--border) !important; }
+.recharts-tooltip-wrapper { z-index: 100; }
